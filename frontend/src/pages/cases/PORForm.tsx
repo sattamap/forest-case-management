@@ -238,7 +238,7 @@ function PORForm({
         <div className="mx-auto box-border min-h-[14in] w-[8.5in] bg-white px-12 py-12 text-slate-900 shadow-md">
           <div className="mb-5 border-b border-slate-300 pb-3">
             <p className="text-left text-xs">বাংলাদেশ ফরম নং ১৬৪৬</p>
-            <p className="mt-4 text-xs font-semibold text-green-800">
+            <p className="mt-4 text-xs font-semibold text-green-800 print:hidden">
               পৃষ্ঠা ২
             </p>
 
@@ -283,7 +283,7 @@ function PORForm({
         <div className="mx-auto box-border min-h-[14in] w-[8.5in] bg-white px-12 py-12 text-slate-900 shadow-md">
           <div className="mb-5 border-b border-slate-300 pb-3">
             <p className="text-left text-xs">বাংলাদেশ ফরম নং ১৬৪৬</p>
-            <p className="mt-4 text-xs font-semibold text-green-800">
+            <p className="mt-4 text-xs font-semibold text-green-800 print:hidden">
               পৃষ্ঠা ৩
             </p>
 
