@@ -16,6 +16,12 @@ interface PORPageOneTemplateProps {
 
 const NOT_APPLICABLE = "প্রযোজ্য নয়";
 
+const RequiredMark = () => (
+  <span className="ml-1 font-bold text-red-600" title="আবশ্যক">
+    *
+  </span>
+);
+
 const ErrorText = ({
   field,
   validationErrors,
@@ -145,7 +151,6 @@ function PORPageOneTemplate({
     "w-full min-w-0 border-0 border-b border-dotted border-slate-500 bg-transparent px-1 py-1 text-sm text-slate-900 outline-none focus:border-green-700 focus:border-b-2 disabled:text-slate-700";
 
   const labelClass = "shrink-0 text-sm font-semibold text-slate-800";
-  
 
   return (
     <section className="overflow-x-auto rounded-xl border border-slate-300 bg-slate-100 p-3 shadow-sm">
@@ -164,6 +169,7 @@ function PORPageOneTemplate({
               disabled={readOnly}
               placeholder="............... বিভাগ"
             />
+            <RequiredMark />
             <ErrorText
               field="officeInformation.division"
               validationErrors={validationErrors}
@@ -172,7 +178,7 @@ function PORPageOneTemplate({
 
           <div className="mt-7 flex flex-wrap items-end justify-center gap-2 text-sm">
             <div className="mt-7 flex flex-wrap items-center justify-center gap-2 text-sm">
-              <span className="whitespace-nowrap">পি.ও.আর মোকদ্দমা নং</span>
+              <span className="whitespace-nowrap">পি.ও.আর মোকদ্দমা নং <RequiredMark /></span>
 
               {/* Fraction: part1 as numerator, part2 as denominator */}
               <div className="inline-flex w-28 flex-col items-center">
@@ -202,7 +208,7 @@ function PORPageOneTemplate({
               />
             </div>
 
-            <span>তারিখ</span>
+            <span>তারিখ <RequiredMark /></span>
             <BanglaDateInput
               value={office.porDate}
               onChange={(value) => updateOffice("porDate", value)}
@@ -228,15 +234,18 @@ function PORPageOneTemplate({
             validationErrors={validationErrors}
           />
 
-          <div className="mx-auto mt-7 max-w-md space-y-3">
-            <div className="flex items-end gap-2">
+          <div className="mx-auto mt-7 flex max-w-md flex-col items-center gap-3">
+            <div className="flex items-end justify-center gap-2">
               <input
-                className={inputClass}
+                className={`${inputClass} w-auto min-w-[100px] max-w-full`}
+                style={{
+                  width: `${Math.max((office.revenueStation ?? "").length + 2, 10)}ch`,
+                }}
                 value={office.revenueStation ?? ""}
                 onChange={(e) => updateOffice("revenueStation", e.target.value)}
                 disabled={readOnly}
               />
-              <span className={labelClass}>রাজস্ব মোকাম</span>
+              <span className={labelClass}>রাজস্ব মোকাম <RequiredMark /></span>
             </div>
 
             <ErrorText
@@ -244,22 +253,26 @@ function PORPageOneTemplate({
               validationErrors={validationErrors}
             />
 
-            <div className="flex items-end gap-2">
+            <div className="flex items-end justify-center gap-2">
               <input
-                className={inputClass}
+                className={`${inputClass} w-auto min-w-[100px] max-w-full`}
+                style={{
+                  width: `${Math.max((office.range ?? "").length + 2, 10)}ch`,
+                }}
                 value={office.range ?? ""}
                 onChange={(e) => updateOffice("range", e.target.value)}
                 disabled={readOnly}
               />
-              <span className={labelClass}>রেঞ্জ</span>
+              <span className={labelClass}>রেঞ্জ <RequiredMark /></span>
             </div>
+
             <ErrorText
               field="officeInformation.range"
               validationErrors={validationErrors}
             />
 
             <h2 className="pt-2 font-bold underline underline-offset-4">
-              অপরাধের ধরণ
+              অপরাধের ধরণ <RequiredMark />
             </h2>
           </div>
         </div>
@@ -268,12 +281,19 @@ function PORPageOneTemplate({
         <div className="space-y-5">
           <textarea
             rows={2}
-            className="w-full resize-y border-b border-dotted border-slate-600 bg-transparent text-sm leading-7 outline-none focus:border-green-700 disabled:text-slate-700"
+            className="w-full resize-y border-0 border-b border-slate-700 bg-transparent px-2 text-center text-sm leading-8 outline-none focus:ring-0 disabled:text-slate-700"
+            style={{
+              backgroundImage:
+                "repeating-linear-gradient(to bottom, #334155 0px, #334155 1px, transparent 1px, transparent 32px)",
+              backgroundSize: "100% 32px",
+              backgroundRepeat: "repeat-y",
+            }}
             value={offence.offenceType ?? ""}
             onChange={(e) => updateOffence("offenceType", e.target.value)}
             disabled={readOnly}
             placeholder="অপরাধের ধরণ লিখুন..."
           />
+
           <ErrorText
             field="offenceInformation.offenceType"
             validationErrors={validationErrors}
@@ -282,7 +302,7 @@ function PORPageOneTemplate({
           <div>
             <div className="flex flex-wrap items-end gap-2">
               <label className={labelClass}>
-                অপরাধ উদ্ঘাটনের তারিখ ও সময়:
+                অপরাধ উদ্ঘাটনের তারিখ ও সময়: <RequiredMark />
               </label>
 
               <div className="grid grid-cols-2 gap-3">
@@ -326,7 +346,7 @@ function PORPageOneTemplate({
 
           <div>
             <div className="flex items-end gap-2">
-              <label className={labelClass}>অপরাধ সংঘটনের স্থান:</label>
+              <label className={labelClass}>অপরাধ সংঘটনের স্থান: <RequiredMark /></label>
               <input
                 className={inputClass}
                 value={offence.offenceLocation ?? ""}
@@ -344,7 +364,7 @@ function PORPageOneTemplate({
 
           <div>
             <div className="flex items-end gap-2">
-              <label className={labelClass}>উদ্ঘাটনকারী:</label>
+              <label className={labelClass}>উদ্ঘাটনকারী: <RequiredMark /></label>
               <input
                 className={inputClass}
                 value={offence.discoveredBy ?? ""}
@@ -367,9 +387,16 @@ function PORPageOneTemplate({
           <p className="text-xs">
             (বিভাগীয় বন কর্মকর্তার কর্তৃক পরে লিখিত হইবে)
           </p>
+
           <textarea
             rows={3}
-            className="mt-3 w-full resize-y border-b border-dotted border-slate-600 bg-transparent text-sm leading-7 outline-none disabled:text-slate-700"
+            className="mt-3 w-full resize-y border-0 border-b border-slate-700 bg-transparent px-2 text-center text-sm leading-8 outline-none focus:ring-0 disabled:text-slate-700"
+            style={{
+              backgroundImage:
+                "repeating-linear-gradient(to bottom, #334155 0px, #334155 1px, transparent 1px, transparent 32px)",
+              backgroundSize: "100% 32px",
+              backgroundRepeat: "repeat-y",
+            }}
             value={formData.applicableLawsAndSections ?? ""}
             onChange={(e) => updateLaws(e.target.value)}
             disabled={readOnly}
@@ -386,7 +413,7 @@ function PORPageOneTemplate({
             <thead>
               <tr>
                 <th rowSpan={2} className="border border-slate-700 p-2">
-                  নাম
+                  নাম <RequiredMark />
                 </th>
                 <th rowSpan={2} className="border border-slate-700 p-2">
                   পিতার নাম
@@ -415,17 +442,30 @@ function PORPageOneTemplate({
                     ] as const
                   ).map((field) => (
                     <td key={field} className="border border-slate-700 p-1">
-                      <input
-                        className="w-full min-w-0 bg-transparent px-1 py-3 text-center text-sm outline-none focus:bg-green-50 disabled:text-slate-700"
+                      <textarea
+                        rows={1}
+                        ref={(element) => {
+                          if (element) {
+                            element.style.height = "auto";
+                            element.style.height = `${element.scrollHeight}px`;
+                          }
+                        }}
+                        className="block w-full min-w-0 resize-none overflow-hidden whitespace-pre-wrap break-words bg-transparent px-1 py-2 text-center text-sm leading-7 outline-none focus:bg-green-50 disabled:text-slate-700"
                         value={person[field] ?? ""}
-                        onChange={(e) =>
-                          updateAccused(index, field, e.target.value)
-                        }
+                        onChange={(e) => {
+                          const textarea = e.currentTarget;
+
+                          textarea.style.height = "auto";
+                          textarea.style.height = `${textarea.scrollHeight}px`;
+
+                          updateAccused(index, field, e.target.value);
+                        }}
                         disabled={
                           readOnly ||
                           (field !== "name" && person[field] === NOT_APPLICABLE)
                         }
                       />
+
                       {field !== "name" && !readOnly && (
                         <label className="flex items-center justify-center gap-1 text-[10px] text-slate-600">
                           <input
@@ -442,6 +482,7 @@ function PORPageOneTemplate({
                           N/A
                         </label>
                       )}
+
                       <ErrorText
                         field={`accusedPersons.${index}.${field}`}
                         validationErrors={validationErrors}
@@ -490,13 +531,13 @@ function PORPageOneTemplate({
           <div className="grid grid-cols-2 gap-2">
             {witnesses.map((witness, index) => (
               <div key={index} className="flex items-end gap-1">
-                <span className="text-xs">{index + 1}.</span>
                 <input
                   className={inputClass}
                   value={witness}
                   onChange={(e) => updateWitness(index, e.target.value)}
                   disabled={readOnly}
                 />
+
                 {!readOnly && (
                   <button
                     type="button"
