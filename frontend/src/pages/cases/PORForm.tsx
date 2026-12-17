@@ -484,6 +484,121 @@ function PORForm({
                 <p>{formData.officeInformation?.range ?? ""} রেঞ্জ</p>
               </div>
             </div>
+          </div>       {/* Forwarding to Forest Conservator */}
+          <div className="mt-12 space-y-6 text-sm">
+            <div className="ml-auto w-[55%] space-y-4">
+              <p>
+                স্মারক নংঃ{" "}
+                <input
+                  className="w-52 border-b border-dotted border-slate-700 bg-transparent outline-none"
+                  value={conservatorMemoNumber}
+                  onChange={(e) => setConservatorMemoNumber(e.target.value)}
+                  disabled={readOnly && !canEditConservatorMemo}
+                />
+              </p>
+
+              <p>
+                তারিখঃ{" "}
+                <BanglaDateInput
+                  value={conservatorMemoDate}
+                  onChange={setConservatorMemoDate}
+                  disabled={readOnly && !canEditConservatorMemo}
+                  ariaLabel="বন সংরক্ষকের স্মারক তারিখ নির্বাচন করুন"
+                />
+              </p>
+            </div>
+
+            <textarea
+              className="mt-10 min-h-24 w-full resize-y border-b border-dotted border-slate-400 bg-transparent text-justify text-sm leading-8 text-slate-900 outline-none focus:border-green-700 print:hidden"
+              value={
+                formData.forwardingInformation?.toForestConservator
+                  ?.forwardingText ??
+                `জব্দ মালের রিপোর্টের কপি ও সময় জারীর জন্য আবেদন পত্রসহ ........ বিভাগের...... বন সংরক্ষকের নিকট প্রেরিত হইল।`
+              }
+              onChange={(e) =>
+                updateForwardingText("toForestConservator", e.target.value)
+              }
+              disabled={readOnly && !canEditConservatorMemo}
+              placeholder="বন সংরক্ষকের নিকট প্রেরণের বিবরণ লিখুন..."
+            />
+            <p className="hidden whitespace-pre-wrap text-justify text-sm leading-8 print:block">
+              {formData.forwardingInformation?.toForestConservator
+                ?.forwardingText ??
+                `জব্দ মালের রিপোর্টের কপি ও সময় জারীর জন্য আবেদন পত্রসহ .......
+                 বিভাগের........ বন সংরক্ষকের নিকট প্রেরিত হইল।`}
+            </p>
+
+            <div className="mt-12 flex justify-end">
+              <div className="w-52 text-center">
+                <ForwardingSignature
+                  signature={forwardingSignatures?.toForestConservator}
+                  status={
+                    forwardingSignatureStatuses?.toForestConservator.status
+                  }
+                />
+
+                {canEditConservatorMemo && (
+                  <div className="mb-4 flex flex-col items-center gap-2 print:hidden">
+                    {/* Digital signature */}
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onSaveForwardingMemo?.(
+                          "toForestConservator",
+                          conservatorMemoNumber,
+                          conservatorMemoDate,
+                          formData.forwardingInformation?.toForestConservator
+                            ?.forwardingText ??
+                            `জব্দ মালের রিপোর্টের কপি ও সময় জারীর জন্য আবেদন পত্রসহ ........ বিভাগের...... বন সংরক্ষকের নিকট প্রেরিত হইল।`,
+                          "digital",
+                        )
+                      }
+                      disabled={
+                        isSavingConservatorMemo ||
+                        !conservatorMemoNumber.trim() ||
+                        !conservatorMemoDate
+                      }
+                      className="rounded-lg bg-green-800 px-4 py-2 text-xs font-semibold text-white hover:bg-green-900 disabled:opacity-50"
+                    >
+                      {isSavingConservatorMemo
+                        ? "Saving..."
+                        : "Save with Digital Signature"}
+                    </button>
+
+                    {/* Physical signature pending */}
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onSaveForwardingMemo?.(
+                          "toForestConservator",
+                          conservatorMemoNumber,
+                          conservatorMemoDate,
+                          formData.forwardingInformation?.toForestConservator
+                            ?.forwardingText ??
+                            `জব্দ মালের রিপোর্টের কপি ও সময় জারীর জন্য আবেদন পত্রসহ ........ বিভাগের...... বন সংরক্ষকের নিকট প্রেরিত হইল।`,
+                          "physical_pending",
+                        )
+                      }
+                      disabled={
+                        isSavingConservatorMemo ||
+                        !conservatorMemoNumber.trim() ||
+                        !conservatorMemoDate
+                      }
+                      className="rounded-lg bg-amber-600 px-4 py-2 text-xs font-semibold text-white hover:bg-amber-700 disabled:opacity-50"
+                    >
+                      Save without Digital Signature
+                    </button>
+                  </div>
+                )}
+
+                <p className="font-semibold mb-10">ভারপ্রাপ্ত অফিসার</p>
+                <p>
+                  {formData.officeInformation?.revenueStation ?? ""} রাজস্ব
+                  মোকাম
+                </p>
+                <p>{formData.officeInformation?.range ?? ""} রেঞ্জ</p>
+              </div>
+            </div>
           </div>
 
           {/* Forwarding to Magistrate */}
