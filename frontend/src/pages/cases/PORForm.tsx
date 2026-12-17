@@ -115,8 +115,8 @@ function ForwardingSignature({
   // Physical signature is pending
   if (status === "pending_physical_signature") {
     return (
-      <div className="mb-3 text-center text-xs font-medium text-amber-700">
-        <span className="print:hidden">দৈহিক স্বাক্ষর প্রদান অপেক্ষমাণ</span>
+      <div className="mb-3 text-center text-xs font-medium text-amber-700 print:hidden">
+        <span className="print:hidden">স্বাক্ষর প্রদান অপেক্ষমাণ</span>
       </div>
     );
   }
@@ -124,8 +124,8 @@ function ForwardingSignature({
   // Physical signature has been confirmed
   if (status === "physically_signed") {
     return (
-      <div className="mb-3 text-center text-xs font-medium text-green-700">
-        দৈহিক স্বাক্ষর সম্পন্ন।
+      <div className="mb-3 text-center text-xs font-medium text-green-700 print:hidden">
+         স্বাক্ষর সম্পন্ন।
       </div>
     );
   }
