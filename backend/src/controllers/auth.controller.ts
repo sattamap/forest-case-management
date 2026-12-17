@@ -90,14 +90,6 @@ export const login = async (req: Request, res: Response): Promise<void> => {
 
 export const refresh = async (req: Request, res: Response): Promise<void> => {
   try {
-    console.info("[FCMS AUTH REFRESH]", {
-      cookieHeaderPresent: Boolean(req.headers.cookie),
-      parsedCookiesPresent: Boolean(req.cookies),
-      refreshCookiePresent: Boolean(
-        req.cookies?.[authConfig.refreshTokenCookieName],
-      ),
-      cookieNames: Object.keys(req.cookies ?? {}),
-    });
     const refreshToken = req.cookies?.[authConfig.refreshTokenCookieName];
 
     if (!refreshToken) {
