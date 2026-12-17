@@ -2,12 +2,7 @@ import { useEffect } from "react";
 import { useEditor, EditorContent } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import TextAlign from "@tiptap/extension-text-align";
-import {
-  AlignLeft,
-  AlignCenter,
-  AlignRight,
-  AlignJustify,
-} from "lucide-react";
+import { AlignLeft, AlignCenter, AlignRight, AlignJustify } from "lucide-react";
 import type { PORRichTextDocument } from "../../types/por.types";
 
 interface RichTextEditorProps {
@@ -77,7 +72,7 @@ function RichTextEditor({
     } ${disabled ? "cursor-not-allowed opacity-40" : ""}`;
 
   return (
-    <div className="overflow-hidden rounded-lg border border-slate-300 bg-white">
+    <div className="overflow-hidden rounded-lg bg-white">
       {!readOnly && (
         <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 bg-slate-50 p-3">
           {/* Bold */}
