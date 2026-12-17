@@ -514,7 +514,9 @@ function PORForm({
               className="mt-8 min-h-24 w-full resize-y border-b border-dotted border-slate-400 bg-transparent text-justify text-sm leading-8 text-slate-900 outline-none focus:border-green-700 print:hidden"
               value={
                 formData.forwardingInformation?.toMagistrate?.forwardingText ??
-                "সমন জারীর আবেদন পত্র এবং নিয়ে বর্ণিত দলিলাদিসহ ম্যাজিস্ট্রেটের নিকট প্রেরিত হইল।"
+                `সমন জারীর আবেদন পত্র এবং নিম্নে বর্ণিত দলিলাদিসহ …..${
+                  formData.officeInformation?.division ?? "(দপ্তরের নাম)"
+                }….. ম্যাজিস্ট্রেটের নিকট প্রেরিত হইল।`
               }
               onChange={(e) =>
                 updateForwardingText("toMagistrate", e.target.value)
@@ -522,11 +524,12 @@ function PORForm({
               disabled={readOnly && !canEditMagistrateMemo}
               placeholder="ম্যাজিস্ট্রেটের নিকট প্রেরণের বিবরণ লিখুন..."
             />
+
             <p className="hidden whitespace-pre-wrap text-justify text-sm leading-8 print:block">
               {formData.forwardingInformation?.toMagistrate?.forwardingText ??
-                `সমন জারীর আবেদন পত্র এবং নিম্নে বর্ণিত দলিলাদিসহ ${
-                  formData.officeInformation?.revenueStation ?? ""
-                } ম্যাজিস্ট্রেটের নিকট প্রেরিত হইল।`}
+                `সমন জারীর আবেদন পত্র এবং নিম্নে বর্ণিত দলিলাদিসহ …..${
+                  formData.officeInformation?.division ?? "(দপ্তরের নাম)"
+                }….. ম্যাজিস্ট্রেটের নিকট প্রেরিত হইল।`}
             </p>
 
             <div className="mt-12 flex justify-end">
