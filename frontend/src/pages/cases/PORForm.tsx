@@ -125,7 +125,7 @@ function ForwardingSignature({
   if (status === "physically_signed") {
     return (
       <div className="mb-3 text-center text-xs font-medium text-green-700 print:hidden">
-         স্বাক্ষর সম্পন্ন।
+        স্বাক্ষর সম্পন্ন।
       </div>
     );
   }
@@ -243,8 +243,8 @@ function PORForm({
             </p>
 
             <h2 className="mt-2 text-lg font-bold text-center text-slate-800">
-              সমস্ত ঘটনার বিস্তারিত বর্ণনা সম্বলিত পূর্ণ রিপোর্ট 
-               <RequiredMark />
+              সমস্ত ঘটনার বিস্তারিত বর্ণনা সম্বলিত পূর্ণ রিপোর্ট
+              <RequiredMark />
             </h2>
 
             <p className="mt-2 text-xs text-center text-slate-600">
@@ -407,7 +407,8 @@ function PORForm({
               placeholder="বন সংরক্ষকের নিকট প্রেরণের বিবরণ লিখুন..."
             />
             <p className="hidden whitespace-pre-wrap text-justify text-sm leading-8 print:block">
-              {formData.forwardingInformation?.toForestConservator?.forwardingText ??
+              {formData.forwardingInformation?.toForestConservator
+                ?.forwardingText ??
                 `জব্দ মালের রিপোর্টের কপি ও সময় জারীর জন্য আবেদন পত্রসহ .......
                  বিভাগের........ বন সংরক্ষকের নিকট প্রেরিত হইল।`}
             </p>
@@ -431,7 +432,8 @@ function PORForm({
                           "toForestConservator",
                           conservatorMemoNumber,
                           conservatorMemoDate,
-                          formData.forwardingInformation?.toForestConservator?.forwardingText ??
+                          formData.forwardingInformation?.toForestConservator
+                            ?.forwardingText ??
                             `জব্দ মালের রিপোর্টের কপি ও সময় জারীর জন্য আবেদন পত্রসহ ........ বিভাগের...... বন সংরক্ষকের নিকট প্রেরিত হইল।`,
                           "digital",
                         )
@@ -456,7 +458,8 @@ function PORForm({
                           "toForestConservator",
                           conservatorMemoNumber,
                           conservatorMemoDate,
-                          formData.forwardingInformation?.toForestConservator?.forwardingText ??
+                          formData.forwardingInformation?.toForestConservator
+                            ?.forwardingText ??
                             `জব্দ মালের রিপোর্টের কপি ও সময় জারীর জন্য আবেদন পত্রসহ ........ বিভাগের...... বন সংরক্ষকের নিকট প্রেরিত হইল।`,
                           "physical_pending",
                         )
@@ -473,20 +476,18 @@ function PORForm({
                   </div>
                 )}
 
-                <p className="font-semibold">ভারপ্রাপ্ত অফিসার</p>
+                <p className="font-semibold mb-10">ভারপ্রাপ্ত অফিসার</p>
+                <p>
+                  {formData.officeInformation?.revenueStation ?? ""} রাজস্ব
+                  মোকাম
+                </p>
+                <p>{formData.officeInformation?.range ?? ""} রেঞ্জ</p>
               </div>
             </div>
           </div>
 
           {/* Forwarding to Magistrate */}
           <div className="mt-16 space-y-6 text-sm">
-            <div className="ml-auto w-[55%] space-y-2 text-right">
-              <p>
-                {formData.officeInformation?.revenueStation ?? ""} রাজস্ব মোকাম
-              </p>
-              <p>{formData.officeInformation?.range ?? ""} রেঞ্জ</p>
-            </div>
-
             <div className="ml-auto w-[55%] space-y-4">
               <p>
                 স্মারক নংঃ{" "}
@@ -543,7 +544,8 @@ function PORForm({
                           "toMagistrate",
                           magistrateMemoNumber,
                           magistrateMemoDate,
-                          formData.forwardingInformation?.toMagistrate?.forwardingText ??
+                          formData.forwardingInformation?.toMagistrate
+                            ?.forwardingText ??
                             `সমন জারীর আবেদন পত্র এবং নিম্নে বর্ণিত দলিলাদিসহ ${
                               formData.officeInformation?.revenueStation ?? ""
                             } ম্যাজিস্ট্রেটের নিকট প্রেরিত হইল।`,
@@ -569,7 +571,8 @@ function PORForm({
                           "toMagistrate",
                           magistrateMemoNumber,
                           magistrateMemoDate,
-                          formData.forwardingInformation?.toMagistrate?.forwardingText ??
+                          formData.forwardingInformation?.toMagistrate
+                            ?.forwardingText ??
                             `সমন জারীর আবেদন পত্র এবং নিম্নে বর্ণিত দলিলাদিসহ ${
                               formData.officeInformation?.revenueStation ?? ""
                             } ম্যাজিস্ট্রেটের নিকট প্রেরিত হইল।`,
