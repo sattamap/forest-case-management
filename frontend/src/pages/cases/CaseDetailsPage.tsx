@@ -302,14 +302,15 @@ function CaseDetailsPage() {
 
     try {
       const forwardingText =
-        caseRecord.formData.forwardingInformation?.toForestConservator
-          ?.forwardingText?.trim() ||
+        caseRecord.formData.forwardingInformation?.toForestConservator?.forwardingText?.trim() ||
         `জব্দ মালের রিপোর্টের কপি ও সময় জারীর জন্য আবেদন পত্রসহ ${
           caseRecord.formData.officeInformation?.division ?? ""
         } বিভাগের বন সংরক্ষকের নিকট প্রেরিত হইল।`.trim();
 
       if (!forwardingText) {
-        setError("Please enter the forwarding paragraph on Page 4 before forwarding.");
+        setError(
+          "Please enter the forwarding paragraph on Page 4 before forwarding.",
+        );
         return;
       }
 
@@ -408,14 +409,15 @@ function CaseDetailsPage() {
 
     try {
       const forwardingText =
-        caseRecord.formData.forwardingInformation?.toMagistrate
-          ?.forwardingText?.trim() ||
+        caseRecord.formData.forwardingInformation?.toMagistrate?.forwardingText?.trim() ||
         `সমন জারীর আবেদন পত্র এবং নিম্নে বর্ণিত দলিলাদিসহ ${
           caseRecord.formData.officeInformation?.revenueStation ?? ""
         } ম্যাজিস্ট্রেটের নিকট প্রেরিত হইল।`.trim();
 
       if (!forwardingText) {
-        setError("Please enter the forwarding paragraph on Page 4 before forwarding.");
+        setError(
+          "Please enter the forwarding paragraph on Page 4 before forwarding.",
+        );
         return;
       }
 
@@ -667,16 +669,6 @@ function CaseDetailsPage() {
   const handlePrintPOR = () => {
     window.print();
   };
-
-  console.log("Forwarding memo permissions:", {
-    role: user?.role,
-    userId: user?.id,
-    assignedToId,
-    reviewLevel: caseRecord.reviewLevel,
-    status: caseRecord.status,
-    isAssignedModerator,
-    canTakeReviewAction,
-  });
 
   return (
     <DashboardLayout>
