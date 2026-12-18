@@ -17,7 +17,7 @@ interface PORPageOneTemplateProps {
 const NOT_APPLICABLE = "প্রযোজ্য নয়";
 
 const RequiredMark = () => (
-  <span className="ml-1 font-bold text-red-600" title="আবশ্যক">
+  <span className="ml-1 font-bold text-red-600 print:hidden" title="আবশ্যক">
     *
   </span>
 );
@@ -158,6 +158,9 @@ function PORPageOneTemplate({
         {/* Official form heading */}
         <div className="mb-8 text-center">
           <p className="text-xs text-left">বাংলাদেশ ফরম নং ১৬৪৬</p>
+          <p className="mt-4 text-xs text-right font-semibold text-green-800 print:hidden">
+            পৃষ্ঠা ১
+          </p>
 
           <h1 className="mt-3 text-2xl font-bold">বন বিভাগ, বাংলাদেশ</h1>
 
@@ -178,7 +181,9 @@ function PORPageOneTemplate({
 
           <div className="mt-7 flex flex-wrap items-end justify-center gap-2 text-sm">
             <div className="mt-7 flex flex-wrap items-center justify-center gap-2 text-sm">
-              <span className="whitespace-nowrap">পি.ও.আর মোকদ্দমা নং <RequiredMark /></span>
+              <span className="whitespace-nowrap">
+                পি.ও.আর মোকদ্দমা নং <RequiredMark />
+              </span>
 
               {/* Fraction: part1 as numerator, part2 as denominator */}
               <div className="inline-flex w-28 flex-col items-center">
@@ -208,7 +213,9 @@ function PORPageOneTemplate({
               />
             </div>
 
-            <span>তারিখ <RequiredMark /></span>
+            <span>
+              তারিখ <RequiredMark />
+            </span>
             <BanglaDateInput
               value={office.porDate}
               onChange={(value) => updateOffice("porDate", value)}
@@ -245,7 +252,9 @@ function PORPageOneTemplate({
                 onChange={(e) => updateOffice("revenueStation", e.target.value)}
                 disabled={readOnly}
               />
-              <span className={labelClass}>রাজস্ব মোকাম <RequiredMark /></span>
+              <span className={labelClass}>
+                রাজস্ব মোকাম <RequiredMark />
+              </span>
             </div>
 
             <ErrorText
@@ -263,7 +272,9 @@ function PORPageOneTemplate({
                 onChange={(e) => updateOffice("range", e.target.value)}
                 disabled={readOnly}
               />
-              <span className={labelClass}>রেঞ্জ <RequiredMark /></span>
+              <span className={labelClass}>
+                রেঞ্জ <RequiredMark />
+              </span>
             </div>
 
             <ErrorText
@@ -346,7 +357,9 @@ function PORPageOneTemplate({
 
           <div>
             <div className="flex items-end gap-2">
-              <label className={labelClass}>অপরাধ সংঘটনের স্থান: <RequiredMark /></label>
+              <label className={labelClass}>
+                অপরাধ সংঘটনের স্থান: <RequiredMark />
+              </label>
               <input
                 className={inputClass}
                 value={offence.offenceLocation ?? ""}
@@ -364,7 +377,9 @@ function PORPageOneTemplate({
 
           <div>
             <div className="flex items-end gap-2">
-              <label className={labelClass}>উদ্ঘাটনকারী: <RequiredMark /></label>
+              <label className={labelClass}>
+                উদ্ঘাটনকারী: <RequiredMark />
+              </label>
               <input
                 className={inputClass}
                 value={offence.discoveredBy ?? ""}
