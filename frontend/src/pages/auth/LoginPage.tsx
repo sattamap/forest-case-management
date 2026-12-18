@@ -135,28 +135,21 @@ function LoginPage() {
 
             {/* Footer */}
             <div className="mt-12 border-t border-slate-100 pt-5">
-              <p className="text-xs font-medium text-slate-600">
-                Department of Forest, Bangladesh
-              </p>
-
-              <p className="mt-2 text-[11px] text-slate-400">
-                Government of the People's Republic of Bangladesh
-              </p>
-
-              <p className="mt-3 text-[11px] text-slate-400">
-                Authorized access only
-              </p>
-
-              <p className="mt-5 text-[11px] text-slate-400">
+              <p>Department of Forest, Bangladesh</p>
+              <p>Government of the People's Republic of Bangladesh</p>
+              <p>Authorized access only</p>
+              <p className="mt-2 text-[10px] text-slate-400">
                 Developed by{" "}
                 <a
                   href="https://sattam-portfolio.netlify.app/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-semibold text-green-800 underline-offset-2 transition hover:text-green-950 hover:underline"
+                  className="font-semibold text-green-800 hover:underline"
                 >
                   Sattam
                 </a>
+                <span className="mx-2">|</span>© 2026 Sattam. All rights
+                reserved.
               </p>
             </div>
           </div>
