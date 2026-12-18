@@ -1,5 +1,4 @@
-
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
 
@@ -12,8 +11,7 @@ function LoginPage() {
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     setError("");
@@ -26,7 +24,7 @@ function LoginPage() {
       setError(
         err instanceof Error
           ? err.message
-          : "Unable to log in. Please try again."
+          : "Unable to log in. Please try again.",
       );
     } finally {
       setIsSubmitting(false);
@@ -35,15 +33,11 @@ function LoginPage() {
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-[#e5e9eb] px-4 py-8 sm:px-8">
-
       {/* Main Login Card */}
       <div className="grid w-full max-w-6xl overflow-hidden bg-white shadow-2xl shadow-slate-900/10 md:min-h-[620px] md:grid-cols-2">
-
         {/* Left: Login Form */}
         <section className="flex items-center justify-center px-7 py-12 sm:px-12 lg:px-16">
-
           <div className="w-full max-w-md">
-
             {/* Brand */}
             <div className="mb-10">
               <div className="flex items-center gap-2">
@@ -71,7 +65,6 @@ function LoginPage() {
 
             {/* Form */}
             <form onSubmit={handleSubmit} className="space-y-6">
-
               <div>
                 <label
                   htmlFor="email"
@@ -138,7 +131,6 @@ function LoginPage() {
               >
                 {isSubmitting ? "Signing in..." : "Sign In"}
               </button>
-
             </form>
 
             {/* Footer */}
@@ -154,14 +146,24 @@ function LoginPage() {
               <p className="mt-3 text-[11px] text-slate-400">
                 Authorized access only
               </p>
-            </div>
 
+              <p className="mt-5 text-[11px] text-slate-400">
+                Developed by{" "}
+                <a
+                  href="https://sattam-portfolio.netlify.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-green-800 underline-offset-2 transition hover:text-green-950 hover:underline"
+                >
+                  Sattam
+                </a>
+              </p>
+            </div>
           </div>
         </section>
 
         {/* Right: Forest Image */}
         <section className="relative hidden min-h-[620px] overflow-hidden bg-green-950 md:block">
-
           <img
             src="/images/forest-login.jpg"
             alt="Beautiful green forest landscape"
@@ -184,13 +186,11 @@ function LoginPage() {
             </h2>
 
             <p className="mt-4 max-w-sm text-sm leading-6 text-white/80">
-              A digital platform for efficient forest case management
-              and administrative coordination.
+              A digital platform for efficient forest case management and
+              administrative coordination.
             </p>
           </div>
-
         </section>
-
       </div>
     </main>
   );
